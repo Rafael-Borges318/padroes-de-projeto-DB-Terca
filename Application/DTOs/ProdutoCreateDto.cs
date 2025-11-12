@@ -16,9 +16,21 @@ namespace Application.DTOs;
 // - Permitimos criar produtos sem especificar estoque inicial, usando 0 como padrão.
 // - Isso facilita cenários onde o estoque será ajustado posteriormente.
 
-	
-// Mantemos o DTO puro, sem lógica de negócio.
 
+// Mantemos o DTO puro, sem lógica de negócio.
+using FluentValidation;
+using Application.DTOs;
+
+
+namespace Application.DTOs;
+
+public sealed class ProdutoCreateDto
+{
+	public string? Nome { get; set; }
+	public string? Descricao { get; set; }
+	public decimal? Preco { get; set; }
+	public int? Estoque { get; set; }
+}
 
 public record ProdutoCreateDto(
 	string Nome,
@@ -26,3 +38,26 @@ public record ProdutoCreateDto(
 	decimal Preco,
 	int Estoque = 0
 );
+
+namespace Application.Validators;
+
+public sealed class ProdutoCreateDtoValidator : AbstractValidator<ProdutoCreateDto>
+{
+	public ProdutoCreateDtoValidator()
+	{
+		RuleFor(x => x.Nome)
+			.NotEmpty().WithMessage("Nome é obrigatório.")
+			.MaximumLength(200).WithMessage("Nome deve ter no máximo 200 caracteres.");
+
+		RuleFor(x => x.Descricao)
+			.MaximumLength(1000).WithMessage("Descrição deve ter no máximo 1000 caracteres.");
+
+		RuleFor(x => x.Preco)
+			.NotNull().WithMessage("Preço é obrigatório.")
+			.GreaterThan(0).WithMessage("Preço deve ser maior que zero.");
+
+		RuleFor(x => x.Estoque)
+			.NotNull().WithMessage("Estoque é obrigatório.")
+			.GreaterThanOrEqualTo(0).WithMessage("Estoque não pode ser negativo.");
+	}
+}

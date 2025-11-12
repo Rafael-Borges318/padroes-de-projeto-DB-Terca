@@ -7,14 +7,24 @@ namespace Application.DTOs;
 // Mantido como 'record' para imutabilidade e comparação por valor.
 // DTO puro: sem lógica de negócio, usado apenas para transporte de dados.
 // Campo opcional 'ValorEstoque' adicionado para conveniência na leitura (calculado via mapping).
+namespace Application.DTOs;
 
-public record ProdutoReadDto(
-	int Id,
-	string Nome,
-	string Descricao,
-	decimal Preco,
-	int Estoque,
-	DateTime DataCriacao,
-	decimal? ValorEstoque = null // Calculado (Preco * Estoque), não armazenado no banco
-);
+public sealed class ProdutoUpdateDto
+{
+
+	public string? Nome { get; set; }
+	public string? Descricao { get; set; }
+	public decimal? Preco { get; set; }
+	public int? Estoque { get; set; }
+	public record ProdutoReadDto(
+		int Id,
+		string Nome,
+		string Descricao,
+		decimal Preco,
+		int Estoque,
+		DateTime DataCriacao,
+		decimal? ValorEstoque = null // Calculado (Preco * Estoque), não armazenado no banco
+	);
+
+}
 
